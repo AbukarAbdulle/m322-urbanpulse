@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrierung – UrbanPulse Workspace</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Mitglied werden</h1>
+    <p class="hint">Alle Felder mit * sind Pflichtfelder.</p>
+
+    <!-- Erfolgsmeldung, zuerst versteckt -->
+    <div id="successBanner" class="banner-success" role="status" hidden>
+      Willkommen bei UrbanPulse! Ihr Konto wurde erstellt. Sie können sich jetzt anmelden.
+    </div>
+
+    <!-- novalidate: wir zeigen eigene Meldungen statt der Browser-Standardmeldungen -->
+    <form id="registerForm" novalidate>
+      <div class="field">
+        <label for="vorname">Vorname *</label>
+        <input type="text" id="vorname" name="vorname" required minlength="2" autocomplete="given-name" aria-describedby="vorname-error">
+        <p class="error" id="vorname-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="email">E-Mail *</label>
+        <input type="email" id="email" name="email" required autocomplete="email" aria-describedby="email-help email-error">
+        <p class="help" id="email-help">Ihre E-Mail ist gleichzeitig Ihr Login-Name.</p>
+        <p class="error" id="email-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="passwort">Passwort *</label>
+        <input type="password" id="passwort" name="passwort" required minlength="8" autocomplete="new-password" aria-describedby="pw-help passwort-error">
+        <p class="help" id="pw-help">Mindestens 8 Zeichen und mindestens 1 Zahl.</p>
+
+        <!-- Passwort-Stärke-Indikator -->
+        <div class="strength">
+          <div class="strength-bar"><div id="strengthFill" class="strength-fill"></div></div>
+          <span id="strengthText" class="strength-text" aria-live="polite"></span>
+        </div>
+        <p class="error" id="passwort-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="passwort2">Passwort bestätigen *</label>
+        <input type="password" id="passwort2" name="passwort2" required autocomplete="new-password" aria-describedby="passwort2-error">
+        <p class="error" id="passwort2-error"></p>
+      </div>
+
+      <div class="field checkbox">
+        <input type="checkbox" id="agb" name="agb" required aria-describedby="agb-error">
+        <label for="agb">Ich akzeptiere die <a href="#">Nutzungsbedingungen von UrbanPulse</a> *</label>
+        <p class="error" id="agb-error"></p>
+      </div>
+
+      <button type="submit">Konto erstellen</button>
+    </form>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+/* UrbanPulse Styleguide */
+:root {
+  --primary: #003366;     /* Primärfarbe */
+  --secondary: #E8F0FE;   /* Sekundärfarbe */
+  --hover: #00509E;       /* etwas hellere Primärfarbe für Hover */
+  --white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 14px;
+}
+
+/* ---------- Mobile zuerst (< 768px) ---------- */
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--primary);
+  padding: 8px 16px;
+}
+
+.logo {
+  color: var(--white);
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 8px 0;
+}
+
+/* Hamburger-Button */
+.menu-toggle {
+  background: none;
+  border: none;
+  padding: 8px;
+  /* Interaktionskonvention 1: Cursor wird zur Hand -> Element ist klickbar */
+  cursor: pointer;
+}
+
+.menu-toggle .bar {
+  display: block;
+  width: 24px;
+  height: 3px;
+  margin: 4px 0;
+  background-color: var(--white);
+}
+
+/* Navigation ist auf Mobile zuerst versteckt */
+.main-nav {
+  display: none;
+  width: 100%;
+}
+
+/* Klasse "open" wird per JavaScript gesetzt */
+.main-nav.open {
+  display: block;
+}
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  display: block;
+  color: var(--white);
+  text-decoration: none;
+  padding: 16px 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  /* Interaktionskonvention 1: Cursor-Änderung bei Links */
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* Interaktionskonvention 2: Farbfeedback beim Hover */
+.main-nav a:hover {
+  background-color: var(--hover);
+}
+
+/* Interaktionskonvention 3: Aktiver Zustand (aktuelle Seite) */
+.main-nav a.active {
+  background-color: var(--secondary);
+  color: var(--primary);
+  font-weight: bold;
+}
+
+/* Interaktionskonvention 4: Sichtbarer Fokus-Indikator für Tastaturnutzer */
+.main-nav a:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 3px solid #FFD54F;
+  outline-offset: 2px;
+}
+
+main {
+  padding: 24px 16px;
+}
+
+/* ---------- Desktop (ab 768px) ---------- */
+
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none; /* kein Hamburger auf Desktop */
+  }
+
+  .main-nav {
+    display: block;
+    width: auto;
+  }
+
+  .main-nav ul {
+    display: flex; /* horizontale Leiste */
+    gap: 8px;
+  }
+
+  .main-nav a {
+    border-top: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+  }
+}

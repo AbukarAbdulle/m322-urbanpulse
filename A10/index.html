@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kurs buchen – UrbanPulse Fit</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <img src="images/urbanpulse-fit-logo.png" alt="UrbanPulse Fit" class="logo">
+  </header>
+
+  <main class="card">
+    <h1>Kurs buchen</h1>
+    <p class="hint">Felder mit * sind Pflichtfelder.</p>
+
+    <!-- Erfolgs-Banner (role="status" wird vom Screenreader vorgelesen) -->
+    <div id="successBanner" class="banner-success" role="status" tabindex="-1" hidden></div>
+
+    <form id="bookingForm" novalidate>
+      <!-- Gruppe 1: Was? -->
+      <div class="field">
+        <label for="kurs">Kurs *</label>
+        <select id="kurs" name="kurs" required aria-describedby="kurs-error">
+          <option value="">Bitte wählen</option>
+          <option value="yoga">Yoga Flow (60 Min.)</option>
+          <option value="hiit">HIIT (45 Min.)</option>
+          <option value="spinning">Spinning (50 Min.)</option>
+          <option value="pilates">Pilates (60 Min.)</option>
+        </select>
+        <p class="error" id="kurs-error"></p>
+      </div>
+
+      <!-- Gruppe 2: Wann? (auf Desktop nebeneinander) -->
+      <div class="row">
+        <div class="field">
+          <label for="datum">Datum *</label>
+          <input type="date" id="datum" name="datum" required aria-describedby="datum-error">
+          <p class="error" id="datum-error"></p>
+        </div>
+        <div class="field">
+          <label for="zeit">Uhrzeit *</label>
+          <select id="zeit" name="zeit" required aria-describedby="zeit-error">
+            <option value="">Bitte wählen</option>
+            <option>07:00</option>
+            <option>12:15</option>
+            <option>18:00</option>
+            <option>19:30</option>
+          </select>
+          <p class="error" id="zeit-error"></p>
+        </div>
+      </div>
+
+      <!-- Gruppe 3: Mit wem? -->
+      <fieldset class="field" aria-describedby="trainer-error">
+        <legend>Trainer/in *</legend>
+        <div class="radio-group">
+          <label class="radio"><input type="radio" name="trainer" value="Sara Meier"> Sara Meier</label>
+          <label class="radio"><input type="radio" name="trainer" value="Luca Rossi"> Luca Rossi</label>
+          <label class="radio"><input type="radio" name="trainer" value="egal"> Egal</label>
+        </div>
+        <p class="error" id="trainer-error"></p>
+      </fieldset>
+
+      <div class="field">
+        <label for="kommentar">Kommentar (optional)</label>
+        <textarea id="kommentar" name="kommentar" rows="3" maxlength="200" aria-describedby="kommentar-help"></textarea>
+        <p class="help" id="kommentar-help">z. B. Verletzung oder erste Teilnahme. Max. 200 Zeichen.</p>
+      </div>
+
+      <button type="submit">Jetzt buchen</button>
+    </form>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

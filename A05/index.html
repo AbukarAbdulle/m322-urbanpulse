@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UrbanPulse Workspace</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#" class="logo">UrbanPulse Workspace</a>
+
+    <!-- Hamburger-Button: nur auf Mobile (< 768px) sichtbar -->
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Menü öffnen">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+
+    <nav id="mainNav" class="main-nav" aria-label="Hauptnavigation">
+      <ul>
+        <!-- aria-current markiert die aktuelle Seite auch für Screenreader -->
+        <li><a href="#" class="active" aria-current="page">Dashboard</a></li>
+        <li><a href="#">Arbeitsplätze</a></li>
+        <li><a href="#">Buchungen</a></li>
+        <li><a href="#">Team</a></li>
+        <li><a href="#">Berichte</a></li>
+        <li><a href="#">Einstellungen</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Dashboard</h1>
+    <p>Willkommen bei UrbanPulse Workspace.</p>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
